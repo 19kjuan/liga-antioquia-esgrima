@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Liga Antioqueña de Esgrima · Orgullosamente Antioqueño</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,600;0,700;0,900;1,700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g1:#00a832;
+  --g2:#007a22;
+  --g3:#005518;
+  --dark:#050e07;
+  --light:#f0faf2;
+  --muted:rgba(255,255,255,0.45);
+  --border:rgba(0,200,60,0.18);
+  --card:rgba(255,255,255,0.04);
+  --accent:#7fff00;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--dark);color:rgba(255,255,255,0.88);overflow-x:hidden}
+
+/* ── NAV ── */
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:15px 32px;border-bottom:0.5px solid var(--border);
+  background:rgba(5,14,7,0.96);position:sticky;top:0;z-index:100;
+}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer;text-decoration:none}
+.logo-wrap{
+  width:38px;height:38px;border-radius:6px;
+  background:var(--g1);display:flex;align-items:center;justify-content:center;
+}
+.logo-wrap svg{width:22px;height:22px;fill:#fff}
+.brand-text{display:flex;flex-direction:column;line-height:1}
+.brand-name{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;letter-spacing:2px;color:#fff;text-transform:uppercase}
+.brand-sub{font-size:10px;color:var(--g1);letter-spacing:2.5px;text-transform:uppercase;font-weight:300;margin-top:1px}
+.nav-tabs{display:flex;gap:2px}
+.tab{padding:7px 12px;font-size:12px;letter-spacing:0.5px;color:var(--muted);cursor:pointer;border-radius:4px;transition:all 0.2s;border:none;background:transparent;font-family:'Barlow',sans-serif}
+.tab:hover{color:#fff;background:rgba(255,255,255,0.06)}
+.tab.active{color:var(--g1);background:rgba(0,168,50,0.1)}
+
+/* ── SECTIONS ── */
+.section{display:none;animation:fadeIn 0.3s ease}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── HERO ── */
+.hero{
+  position:relative;overflow:hidden;min-height:520px;
+  display:flex;align-items:center;padding:72px 32px 68px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 70% 50%, #003d14 0%, #021208 60%, var(--dark) 100%);
+}
+.grid-lines{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,168,50,0.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,168,50,0.05) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+/* Diagonal slash decorativo */
+.slash{
+  position:absolute;right:-80px;top:-40px;width:420px;height:620px;
+  background:linear-gradient(165deg, rgba(0,168,50,0.12) 0%, transparent 60%);
+  transform:skewX(-8deg);pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr 300px;gap:52px;align-items:center;width:100%}
+.eyebrow{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.eyebrow-line{width:28px;height:2px;background:var(--g1)}
+.eyebrow-text{font-size:11px;color:var(--g1);letter-spacing:3px;text-transform:uppercase;font-weight:500}
+.h1{font-family:'Barlow Condensed',sans-serif;font-size:82px;line-height:0.88;color:#fff;font-weight:900;text-transform:uppercase;letter-spacing:-1px}
+.h1 em{color:var(--g1);font-style:normal}
+.h1-sub{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:300;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:4px;margin:10px 0 22px}
+.mission-text{font-size:15px;color:rgba(255,255,255,0.6);line-height:1.8;max-width:460px;border-left:3px solid var(--g1);padding-left:16px;margin-bottom:32px}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn-p{background:var(--g1);color:#fff;font-weight:600;font-size:13px;padding:12px 28px;border-radius:3px;border:none;cursor:pointer;font-family:'Barlow',sans-serif;transition:background 0.2s;letter-spacing:1px;text-transform:uppercase}
+.btn-p:hover{background:#00c23a}
+.btn-s{background:transparent;color:rgba(255,255,255,0.7);font-size:13px;padding:12px 28px;border-radius:3px;border:1px solid rgba(255,255,255,0.2);cursor:pointer;font-family:'Barlow',sans-serif;transition:border-color 0.2s;letter-spacing:1px;text-transform:uppercase}
+.btn-s:hover{border-color:rgba(255,255,255,0.5)}
+
+/* Stats card hero */
+.hero-stats{background:rgba(0,0,0,0.4);border:0.5px solid var(--border);border-radius:10px;padding:24px;backdrop-filter:blur(4px)}
+.hstat{padding:14px 0;border-bottom:0.5px solid rgba(255,255,255,0.07)}
+.hstat:first-child{padding-top:0}
+.hstat:last-child{border:none;padding-bottom:0}
+.hstat-n{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:900;color:#fff;line-height:1}
+.hstat-n span{color:var(--g1);font-size:24px;font-weight:600}
+.hstat-l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin-top:2px}
+.hstat-bar{height:2px;background:rgba(255,255,255,0.07);border-radius:1px;margin-top:8px}
+.hstat-fill{height:100%;background:linear-gradient(90deg,var(--g1),var(--g3));border-radius:1px}
+
+/* Strip */
+.strip{border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border);padding:12px 32px;display:flex;gap:36px;background:rgba(0,168,50,0.04);flex-wrap:wrap}
+.si{display:flex;align-items:center;gap:8px}
+.si-dot{width:5px;height:5px;border-radius:50%;background:var(--g1)}
+.si-t{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px}
+
+/* ── BODY ── */
+.body{padding:48px 32px}
+.page-title{font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.page-sub{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:3px;margin-bottom:32px}
+.divider{height:2px;background:linear-gradient(90deg,var(--g1),transparent);margin-bottom:36px}
+
+/* ── LIGA ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.sm{background:var(--card);border:0.5px solid var(--border);border-radius:8px;padding:20px;text-align:center}
+.sm-n{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;color:var(--g1);line-height:1}
+.sm-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-top:4px}
+.liga-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lcard{background:var(--card);border:0.5px solid var(--border);border-radius:10px;padding:26px}
+.lcard-title{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.lcard-icon{width:28px;height:28px;border-radius:5px;background:rgba(0,168,50,0.15);border:0.5px solid rgba(0,168,50,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lcard-icon svg{width:14px;height:14px;fill:var(--g1)}
+.lcard-text{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.85}
+.modalidades-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.mod-item{background:rgba(0,168,50,0.06);border:0.5px solid rgba(0,168,50,0.15);border-radius:6px;padding:12px 14px;text-align:center}
+.mod-name{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:0.5px}
+.mod-desc{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4}
+.values-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.val-item{display:flex;align-items:flex-start;gap:8px;padding:11px 13px;background:rgba(0,168,50,0.05);border-radius:6px;border:0.5px solid rgba(0,168,50,0.12)}
+.val-dot{width:6px;height:6px;border-radius:50%;background:var(--g1);margin-top:5px;flex-shrink:0}
+.val-name{font-size:12px;font-weight:500;color:rgba(255,255,255,0.85);margin-bottom:2px}
+.val-desc{font-size:11px;color:var(--muted);line-height:1.4}
+
+/* ── CATEGORIAS ── */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.cat-card{background:var(--card);border:0.5px solid var(--border);border-radius:10px;overflow:hidden;transition:border-color 0.2s}
+.cat-card:hover{border-color:rgba(0,200,60,0.45)}
+.cat-top{padding:18px 20px 14px;border-bottom:0.5px solid var(--border)}
+.cat-badge{display:inline-block;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--g1);background:rgba(0,168,50,0.12);border-radius:3px;padding:2px 9px;margin-bottom:9px}
+.cat-name{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:0.5px}
+.cat-age{font-size:12px;color:var(--muted);margin-top:3px}
+.cat-body{padding:16px 20px}
+.sched-title{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:10px}
+.sched-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px}
+.day-tag{font-size:9px;font-weight:600;color:var(--g1);background:rgba(0,168,50,0.1);padding:2px 7px;border-radius:3px;white-space:nowrap;min-width:62px;text-align:center;margin-top:2px;text-transform:uppercase;letter-spacing:0.5px}
+.sched-info{color:rgba(255,255,255,0.6);line-height:1.5;font-size:12px}
+.armas-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:0.5px solid rgba(255,255,255,0.06)}
+.arma-pill{font-size:10px;color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.05);border:0.5px solid rgba(255,255,255,0.1);border-radius:20px;padding:3px 9px}
+
+/* ── INSCRIPCION ── */
+.ins-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+.ins-card{background:var(--card);border:0.5px solid var(--border);border-radius:10px;padding:26px}
+.ins-title{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+.ins-price{font-size:30px;font-weight:500;color:var(--g1);margin-bottom:15px}
+.ins-price span{font-size:13px;color:var(--muted);font-weight:300}
+.ins-hl{background:rgba(0,168,50,0.07);border:0.5px solid rgba(0,168,50,0.2);border-radius:6px;padding:11px 13px;margin:12px 0;font-size:13px;color:rgba(255,255,255,0.55);line-height:1.7}
+.ins-hl strong{color:var(--g1);display:block;margin-bottom:3px;font-size:10px;text-transform:uppercase;letter-spacing:1px}
+.ins-list{list-style:none}
+.ins-list li{font-size:13px;color:rgba(255,255,255,0.55);margin-bottom:8px;padding-left:14px;position:relative;line-height:1.5}
+.ins-list li::before{content:'';position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--g1);opacity:0.7}
+.field-row{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.field-icon{width:22px;height:22px;border-radius:4px;background:rgba(0,168,50,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.field-icon svg{width:11px;height:11px;fill:var(--g1)}
+.field-text{font-size:12px;color:rgba(255,255,255,0.5)}
+.cta-p{width:100%;background:var(--g1);color:#fff;font-weight:600;font-size:13px;padding:13px;border-radius:4px;border:none;cursor:pointer;font-family:'Barlow',sans-serif;margin-top:16px;letter-spacing:1px;text-transform:uppercase;transition:background 0.2s}
+.cta-p:hover{background:#00c23a}
+.cta-s{width:100%;background:transparent;color:rgba(255,255,255,0.65);font-size:13px;padding:12px;border-radius:4px;border:0.5px solid rgba(255,255,255,0.18);cursor:pointer;font-family:'Barlow',sans-serif;margin-top:8px;letter-spacing:1px;text-transform:uppercase;transition:border-color 0.2s}
+.cta-s:hover{border-color:rgba(255,255,255,0.45)}
+.cortesia{background:rgba(0,168,50,0.08);border:0.5px solid rgba(0,168,50,0.25);border-radius:8px;padding:22px 28px;text-align:center;margin-top:4px}
+.cortesia-title{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.cortesia-sub{font-size:14px;color:rgba(255,255,255,0.5);margin-bottom:18px;line-height:1.6}
+.btn-crt{background:transparent;color:var(--g1);font-size:13px;padding:10px 26px;border-radius:4px;border:1px solid var(--g1);cursor:pointer;font-family:'Barlow',sans-serif;letter-spacing:1px;text-transform:uppercase;transition:background 0.2s}
+.btn-crt:hover{background:rgba(0,168,50,0.12)}
+
+/* ── SEDE ── */
+.sede-card{background:var(--card);border:0.5px solid var(--border);border-radius:10px;padding:26px;margin-bottom:14px}
+.sede-name{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.sede-addr{font-size:13px;color:var(--muted);margin-bottom:18px}
+.espacio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.esp-item{background:rgba(0,168,50,0.05);border:0.5px solid rgba(0,168,50,0.15);border-radius:6px;padding:14px}
+.esp-name{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--g1);margin-bottom:4px}
+.esp-desc{font-size:12px;color:rgba(255,255,255,0.45);line-height:1.5}
+
+/* LOGROS */
+.logros-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:28px}
+.logro-card{background:var(--card);border:0.5px solid var(--border);border-radius:10px;padding:22px;position:relative;overflow:hidden}
+.logro-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--g1),transparent)}
+.logro-year{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;color:var(--g1);text-transform:uppercase;letter-spacing:2px;margin-bottom:6px}
+.logro-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:#fff;text-transform:uppercase;margin-bottom:6px}
+.logro-desc{font-size:12px;color:rgba(255,255,255,0.5);line-height:1.6}
+.medal{display:inline-flex;align-items:center;gap:5px;font-size:11px;margin-top:8px;padding:3px 10px;border-radius:20px}
+.medal.gold{background:rgba(255,200,0,0.1);color:#ffc800;border:0.5px solid rgba(255,200,0,0.3)}
+.medal.silver{background:rgba(180,180,180,0.1);color:#c8c8c8;border:0.5px solid rgba(180,180,180,0.3)}
+.medal.bronze{background:rgba(180,100,0,0.1);color:#cd7f32;border:0.5px solid rgba(180,100,0,0.3)}
+
+/* RESPONSIVE */
+@media(max-width:860px){
+  .nav{flex-wrap:wrap;gap:10px;padding:14px 18px}
+  .nav-tabs{flex-wrap:wrap}
+  .hero-inner{grid-template-columns:1fr}
+  .hero-stats{display:none}
+  .h1{font-size:58px}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .liga-grid{grid-template-columns:1fr}
+  .ins-grid{grid-template-columns:1fr}
+  .modalidades-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="#" onclick="showSection('home')">
+    <div class="logo-wrap">
+      <img src="img/logo.jpg" alt="Liga Antioqueña de Esgrima" style="width:22px;height:22px;object-fit:cover;border-radius:2px;">
+    </div>
+    <div class="brand-text">
+      <span class="brand-name">Liga Antioqueña de Esgrima</span>
+      <span class="brand-sub">Orgullosamente Antioqueño</span>
+    </div>
+  </a>
+  <div class="nav-tabs">
+    <button class="tab active" onclick="showSection('home',this)">Inicio</button>
+    <button class="tab" onclick="showSection('liga',this)">La Liga</button>
+    <button class="tab" onclick="showSection('logros',this)">Logros</button>
+    <button class="tab" onclick="showSection('categorias',this)">Categorías</button>
+    <button class="tab" onclick="showSection('inscripcion',this)">Inscripción</button>
+    <button class="tab" onclick="showSection('sede',this)">Sede</button>
+  </div>
+</nav>
+
+<!-- ════════ HOME ════════ -->
+<div id="home" class="section active">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="grid-lines"></div>
+    <div class="slash"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Medellín · Antioquia · Colombia</span></div>
+        <div class="h1">ESGRIMA<br><em>ANTIOQUIA</em></div>
+        <div class="h1-sub">Precisión · Velocidad · Carácter</div>
+        <p class="mission-text">La Liga Antioqueña de Esgrima forma campeones nacionales e internacionales desde el Coliseo de Combate Guillermo Gaviria. Líderes del ranking nacional con un proceso formativo de élite en florete, espada y sable.</p>
+        <div class="btn-row">
+          <button class="btn-p" onclick="showSection('inscripcion',document.querySelectorAll('.tab')[4])">Únete a la liga</button>
+          <button class="btn-s" onclick="showSection('liga',document.querySelectorAll('.tab')[1])">Conoce la liga</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat">
+          <div class="hstat-n">#1<span>COL</span></div>
+          <div class="hstat-l">Ranking nacional actual</div>
+          <div class="hstat-bar"><div class="hstat-fill" style="width:100%"></div></div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-n">90<span>%</span></div>
+          <div class="hstat-l">Atletas juveniles y prejuveniles</div>
+          <div class="hstat-bar"><div class="hstat-fill" style="width:90%"></div></div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-n">3<span>armas</span></div>
+          <div class="hstat-l">Florete · Espada · Sable</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-n">55<span>años</span></div>
+          <div class="hstat-l">Historia en Antioquia</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="strip">
+    <div class="si"><div class="si-dot"></div><span class="si-t">Coliseo de Combate · Atanasio Girardot</span></div>
+    <div class="si"><div class="si-dot"></div><span class="si-t">Líderes ranking nacional</span></div>
+    <div class="si"><div class="si-dot"></div><span class="si-t">Deporte olímpico</span></div>
+    <div class="si"><div class="si-dot"></div><span class="si-t">Formación para todas las edades</span></div>
+    <div class="si"><div class="si-dot"></div><span class="si-t">+57 324 2092773</span></div>
+  </div>
+</div>
+
+<!-- ════════ LA LIGA ════════ -->
+<div id="liga" class="section">
+  <div class="body">
+    <div class="page-title">La Liga</div>
+    <div class="page-sub">Historia, misión y modalidades</div>
+    <div class="divider"></div>
+    <div class="stats-row">
+      <div class="sm"><div class="sm-n">55+</div><div class="sm-l">Años de historia</div></div>
+      <div class="sm"><div class="sm-n">#1</div><div class="sm-l">Ranking Colombia</div></div>
+      <div class="sm"><div class="sm-n">3</div><div class="sm-l">Armas olímpicas</div></div>
+      <div class="sm"><div class="sm-n">OLY</div><div class="sm-l">Deporte olímpico</div></div>
+    </div>
+    <div class="liga-grid">
+      <div class="lcard">
+        <div class="lcard-title">
+          <div class="lcard-icon"><svg viewBox="0 0 14 14"><path d="M7 1L2 4v4c0 3 2.5 5 5 5s5-2 5-5V4L7 1z"/></svg></div>
+          Historia
+        </div>
+        <p class="lcard-text">La esgrima llega a Antioquia a finales de los años 60 y desde entonces ha formado una de las escuelas más sólidas del país. La Liga Antioqueña de Esgrima, con sede en el Coliseo de Combate del Estadio Atanasio Girardot, ha conquistado títulos nacionales en todas las categorías y hoy lidera el ranking colombiano.<br><br>Con el entrenador Emanuel Hoyos como artífice del proceso técnico actual, la liga ha construido una base de 90% de atletas jóvenes — la generación más prometedora de la esgrima antioqueña en décadas.</p>
+      </div>
+      <div class="lcard">
+        <div class="lcard-title">
+          <div class="lcard-icon"><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><path d="M7 4v3l2 2"/></svg></div>
+          Misión
+        </div>
+        <p class="lcard-text">Fomentar el deporte como escenario para la formación de excelentes personas y grandes campeones. Nuestro modelo de alto rendimiento combina técnica de élite, disciplina mental y valores deportivos que trascienden la pista.<br><br>Formamos atletas que compiten en torneos nacionales e internacionales representando a Antioquia con el orgullo que caracteriza a nuestro departamento.</p>
+      </div>
+      <div class="lcard" style="grid-column:1/-1">
+        <div class="lcard-title">
+          <div class="lcard-icon"><svg viewBox="0 0 14 14"><polygon points="7,1 9,5 13,5.5 10,8.5 10.5,13 7,11 3.5,13 4,8.5 1,5.5 5,5"/></svg></div>
+          Las tres armas olímpicas
+        </div>
+        <div class="modalidades-grid">
+          <div class="mod-item">
+            <div class="mod-name">Florete</div>
+            <div class="mod-desc">Arma ligera de punta. Solo toca el tronco. Técnica precisa y táctica de posicionamiento.</div>
+          </div>
+          <div class="mod-item">
+            <div class="mod-name">Espada</div>
+            <div class="mod-desc">Arma de punta. Todo el cuerpo es blanco válido. Exige paciencia y lectura del rival.</div>
+          </div>
+          <div class="mod-item">
+            <div class="mod-name">Sable</div>
+            <div class="mod-desc">Arma de corte y punta. Toca de cintura arriba. El más explosivo y veloz de los tres.</div>
+          </div>
+        </div>
+        <div style="margin-top:22px">
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--g1);margin-bottom:12px">Valores de la liga</div>
+          <div class="values-grid">
+            <div class="val-item"><div class="val-dot"></div><div><div class="val-name">Disciplina</div><div class="val-desc">Entrenamiento constante y rigor técnico</div></div></div>
+            <div class="val-item"><div class="val-dot"></div><div><div class="val-name">Respeto</div><div class="val-desc">El saludo como pilar del deporte</div></div></div>
+            <div class="val-item"><div class="val-dot"></div><div><div class="val-name">Excelencia</div><div class="val-desc">Buscar siempre el nivel más alto</div></div></div>
+            <div class="val-item"><div class="val-dot"></div><div><div class="val-name">Formación integral</div><div class="val-desc">Grandes personas antes que campeones</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ LOGROS ════════ -->
+<div id="logros" class="section">
+  <div class="body">
+    <div class="page-title">Logros</div>
+    <div class="page-sub">La esgrima antioqueña en el podio nacional</div>
+    <div class="divider"></div>
+    <div class="logros-grid">
+      <div class="logro-card">
+        <div class="logro-year">Nacional · 2019</div>
+        <div class="logro-title">Escalafón Nacional</div>
+        <div class="logro-desc">3 oros, 3 platas y 3 bronces en la segunda parada del Escalafón Nacional, categorías infantil, precadetes, cadetes y juvenil en Bogotá.</div>
+        <div><span class="medal gold">Oro ×3</span> <span class="medal silver">Plata ×3</span> <span class="medal bronze">Bronce ×3</span></div>
+      </div>
+      <div class="logro-card">
+        <div class="logro-year">Nacional · Histórico</div>
+        <div class="logro-title">Campeones Nacionales</div>
+        <div class="logro-desc">Primer título nacional en más de 10 años, logrado en Ibagué en las categorías prejuvenil y juvenil. Regreso de Antioquia a la cima de la esgrima colombiana.</div>
+        <div><span class="medal gold">Campeones Nacionales</span></div>
+      </div>
+      <div class="logro-card">
+        <div class="logro-year">Ranking · Actual</div>
+        <div class="logro-title">Líderes Nacionales</div>
+        <div class="logro-desc">Antioquia comanda el ranking nacional de esgrima. Carmen Andrea Correa y Alejandra Piedrahíta encabezan el escalafón nacional con representación internacional confirmada.</div>
+        <div><span class="medal gold">Ranking #1 Colombia</span></div>
+      </div>
+      <div class="logro-card">
+        <div class="logro-year">Proyección · Internacional</div>
+        <div class="logro-title">Suramericano Juvenil</div>
+        <div class="logro-desc">Atletas antioqueños han clasificado al Suramericano Juvenil en Lima, llevando el nombre de Antioquia a la competencia continental en categorías jóvenes.</div>
+        <div><span class="medal silver">Representación Suramericana</span></div>
+      </div>
+      <div class="logro-card">
+        <div class="logro-year">Proceso · Formativo</div>
+        <div class="logro-title">Escuela de Élite</div>
+        <div class="logro-desc">El 90% del plantel son atletas juveniles y prejuveniles, producto de siete años de proceso técnico riguroso bajo la dirección del entrenador Emanuel Hoyos.</div>
+        <div><span class="medal gold">Mejor proceso formativo del país</span></div>
+      </div>
+      <div class="logro-card">
+        <div class="logro-year">Historia · Décadas 60-90</div>
+        <div class="logro-title">Potencia Histórica</div>
+        <div class="logro-desc">La Liga Antioqueña fue potencia nacional desde los años 60 hasta 1990, ganando los Juegos Nacionales y marcando el desarrollo de la esgrima en Colombia.</div>
+        <div><span class="medal gold">Campeones Juegos Nacionales</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ CATEGORIAS ════════ -->
+<div id="categorias" class="section">
+  <div class="body">
+    <div class="page-title">Categorías</div>
+    <div class="page-sub">Formación para todas las edades y niveles</div>
+    <div class="divider"></div>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <div class="cat-top">
+          <div class="cat-badge">Iniciación</div>
+          <div class="cat-name">Menores de 10</div>
+          <div class="cat-age">Niños menores de 10 años</div>
+        </div>
+        <div class="cat-body">
+          <div class="sched-title">Horarios</div>
+          <div class="sched-row"><div class="day-tag">Miércoles</div><div class="sched-info">4:30pm – 7:00pm</div></div>
+          <div class="sched-row"><div class="day-tag">Sábados</div><div class="sched-info">10:00am – 1:00pm</div></div>
+          <div class="armas-row">
+            <span class="arma-pill">Florete</span>
+            <span class="arma-pill">Fundamentos</span>
+            <span class="arma-pill">Coordinación</span>
+          </div>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-top">
+          <div class="cat-badge">Formación</div>
+          <div class="cat-name">Curso Básico</div>
+          <div class="cat-age">Abierto a todo tipo de público</div>
+        </div>
+        <div class="cat-body">
+          <div class="sched-title">Horarios</div>
+          <div class="sched-row"><div class="day-tag">Lun–Vie</div><div class="sched-info">4:30pm – 7:00pm</div></div>
+          <div class="armas-row">
+            <span class="arma-pill">Florete</span>
+            <span class="arma-pill">Espada</span>
+            <span class="arma-pill">Técnica base</span>
+          </div>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-top">
+          <div class="cat-badge">Adultos</div>
+          <div class="cat-name">Curso Adultos</div>
+          <div class="cat-age">Mayores de 18 años</div>
+        </div>
+        <div class="cat-body">
+          <div class="sched-title">Horarios</div>
+          <div class="sched-row"><div class="day-tag">Martes</div><div class="sched-info">6:30pm – 8:30pm</div></div>
+          <div class="sched-row"><div class="day-tag">Jueves</div><div class="sched-info">6:30pm – 8:30pm</div></div>
+          <div class="armas-row">
+            <span class="arma-pill">Florete</span>
+            <span class="arma-pill">Espada</span>
+            <span class="arma-pill">Sable</span>
+          </div>
+        </div>
+      </div>
+      <div class="cat-card" style="border-color:rgba(0,200,60,0.3)">
+        <div class="cat-top">
+          <div class="cat-badge">Competitivo</div>
+          <div class="cat-name">Alto Rendimiento</div>
+          <div class="cat-age">Prejuvenil · Juvenil · Mayores</div>
+        </div>
+        <div class="cat-body">
+          <div class="sched-title">Horarios</div>
+          <div class="sched-row"><div class="day-tag">Lun–Vie</div><div class="sched-info">4:30pm – 7:00pm</div></div>
+          <div class="sched-row"><div class="day-tag">Sábados</div><div class="sched-info">10:00am – 1:00pm</div></div>
+          <div style="margin-top:10px;padding:8px 10px;background:rgba(0,168,50,0.07);border-radius:5px;font-size:11px;color:rgba(255,255,255,0.5);line-height:1.5;border:0.5px solid rgba(0,168,50,0.15)">Categoría que participa en el Escalafón Nacional y torneos internacionales. Proceso de selección por rendimiento.</div>
+          <div class="armas-row">
+            <span class="arma-pill">Florete</span>
+            <span class="arma-pill">Espada</span>
+            <span class="arma-pill">Sable</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ INSCRIPCION ════════ -->
+<div id="inscripcion" class="section">
+  <div class="body">
+    <div class="page-title">Inscripción</div>
+    <div class="page-sub">Únete a la liga líder de esgrima en Colombia</div>
+    <div class="divider"></div>
+    <div class="ins-grid">
+      <div class="ins-card">
+        <div class="ins-title">Cómo inscribirte</div>
+        <div class="ins-hl"><strong>Contacto directo</strong>Beatriz Agudelo Cortés — Presidenta<br>+57 324 2092773 · esgrimalaes@hotmail.com</div>
+        <div style="font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--g1);margin-bottom:11px">Lo que necesitas</div>
+        <div class="field-row"><div class="field-icon"><svg viewBox="0 0 12 12"><circle cx="6" cy="4" r="2.5"/><path d="M1 11c0-2.76 2.24-5 5-5s5 2.24 5 5"/></svg></div><span class="field-text">Nombre completo del deportista</span></div>
+        <div class="field-row"><div class="field-icon"><svg viewBox="0 0 12 12"><rect x="1" y="2" width="10" height="8" rx="1"/></svg></div><span class="field-text">Documento de identidad</span></div>
+        <div class="field-row"><div class="field-icon"><svg viewBox="0 0 12 12"><rect x="1" y="2" width="10" height="9" rx="1"/><path d="M1 6h10M4 1v2M8 1v2"/></svg></div><span class="field-text">Fecha de nacimiento</span></div>
+        <div class="field-row"><div class="field-icon"><svg viewBox="0 0 12 12"><path d="M1 3l5 4 5-4M1 3h10v7H1z"/></svg></div><span class="field-text">Correo electrónico</span></div>
+        <div class="field-row"><div class="field-icon"><svg viewBox="0 0 12 12"><path d="M6 1a5 5 0 100 10A5 5 0 006 1z"/></svg></div><span class="field-text">EPS o seguro médico</span></div>
+        <button class="cta-p" onclick="window.open('https://wa.me/573242092773?text=Hola!%20Quiero%20inscribirme%20en%20la%20Liga%20Antioqueña%20de%20Esgrima')">Escribir por WhatsApp</button>
+        <button class="cta-s" onclick="window.open('mailto:esgrimalaes@hotmail.com')">esgrimalaes@hotmail.com</button>
+      </div>
+      <div class="ins-card">
+        <div class="ins-title">¿Por qué esgrima?</div>
+        <ul class="ins-list" style="margin-top:12px">
+          <li>Deporte olímpico con representación en Juegos Panamericanos y Olímpicos.</li>
+          <li>Desarrolla concentración, velocidad de reacción y pensamiento táctico.</li>
+          <li>Formación en valores: respeto, disciplina y fair play desde el primer día.</li>
+          <li>Acceso a torneos nacionales e internacionales desde categorías juveniles.</li>
+          <li>Una de las ligas más fuertes del país — líderes del ranking nacional.</li>
+          <li>Instalaciones en el Coliseo de Combate del Atanasio Girardot.</li>
+        </ul>
+        <div class="ins-hl" style="margin-top:16px"><strong>Entrenadores</strong>Emanuel Hoyos — Entrenador principal<br>Andrés Murillo — Proceso competitivo</div>
+      </div>
+    </div>
+    <div class="cortesia">
+      <div class="cortesia-title">Primera clase gratis</div>
+      <div class="cortesia-sub">Ven a conocer la liga sin compromiso. Entrena un día con nosotros antes de inscribirte y descubre por qué somos la #1 en Colombia.</div>
+      <button class="btn-crt" onclick="window.open('https://wa.me/573242092773?text=Hola!%20Quiero%20programar%20mi%20clase%20de%20prueba%20gratuita%20en%20la%20Liga%20de%20Esgrima')">Programar clase gratuita →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ SEDE ════════ -->
+<div id="sede" class="section">
+  <div class="body">
+    <div class="page-title">Sede</div>
+    <div class="page-sub">Coliseo de Combate · Atanasio Girardot · Medellín</div>
+    <div class="divider"></div>
+    <div class="sede-card">
+      <div class="sede-name">Coliseo de Combate Guillermo Gaviria</div>
+      <div class="sede-addr">Calle 48 #70-100 · Estadio Atanasio Girardot · Medellín, Antioquia</div>
+      <div class="espacio-grid">
+        <div class="esp-item"><div class="esp-name">Sala de Esgrima</div><div class="esp-desc">Pistas reglamentarias con sistemas de puntuación electrónica</div></div>
+        <div class="esp-item"><div class="esp-name">Equipamiento</div><div class="esp-desc">Armas, petos, cascos y guantes disponibles para iniciación</div></div>
+        <div class="esp-item"><div class="esp-name">Área de Acondicionamiento</div><div class="esp-desc">Trabajo físico específico para esgrima — velocidad y fuerza</div></div>
+        <div class="esp-item"><div class="esp-name">Acceso</div><div class="esp-desc">Transporte público directo · Fácil acceso desde toda la ciudad</div></div>
+      </div>
+    </div>
+    <div class="ins-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+        <div>
+          <div class="ins-title">Contacto</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:3px">Beatriz Agudelo Cortés · Presidenta</div>
+        </div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:var(--g1);letter-spacing:1px;text-transform:uppercase">+57 324 2092773</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="cta-p" style="flex:1;min-width:180px" onclick="window.open('https://wa.me/573242092773')">Escribir al WhatsApp</button>
+        <button class="cta-s" style="flex:1;min-width:180px" onclick="window.open('mailto:esgrimalaes@hotmail.com')">esgrimalaes@hotmail.com</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showSection(id, tabEl) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  if (tabEl) {
+    tabEl.classList.add('active');
+  } else {
+    const ids = ['home','liga','logros','categorias','inscripcion','sede'];
+    const i = ids.indexOf(id);
+    if (i >= 0) document.querySelectorAll('.tab')[i].classList.add('active');
+  }
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
